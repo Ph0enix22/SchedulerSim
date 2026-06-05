@@ -1,0 +1,157 @@
+/* SchedulerSim stylesheet */
+
+/* Root / base */
+.root {
+    -fx-font-family: "Segoe UI", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #F4F4F6;
+}
+
+.root-pane { 
+    -fx-background-color: #F4F4F6;
+}
+
+/* Top bar */
+.top-bar {
+    -fx-background-color: #1A1A2E;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 6, 0, 0, 2);
+}
+
+.app-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.app-subtitle {
+    -fx-text-fill: rgba(255,255,255,0.45);
+    -fx-font-size: 12px;
+}
+
+/* Status bar */
+.status-bar { -fx-background-color: #EAEAEF; }
+.status-text { -fx-font-size: 12px; -fx-text-fill: #5A5A72; }
+
+/*Panels */
+.left-panel {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: rgba(0,0,0,0.07);
+    -fx-border-width: 0 1 0 0;
+}
+
+.right-panel { -fx-background-color: #F4F4F6; }
+
+.main-split > .split-pane-divider {
+    -fx-background-color: rgba(0,0,0,0.07);
+    -fx-pref-width: 1;
+}
+
+/*Labels */
+.section-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #9090AA;
+}
+
+.hint-label { -fx-font-size: 13px; -fx-text-fill: #9090AA; }
+.placeholder-label { -fx-font-size: 13px; -fx-text-fill: #9090AA; -fx-padding: 24 0 0 0; }
+
+/* Buttons */
+.btn-run {
+    -fx-background-color: #1A1A2E;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7;
+    -fx-padding: 10 18 10 18;
+    -fx-cursor: hand;
+}
+.btn-run:hover  { -fx-background-color: #2D2D4A; }
+.btn-run:pressed{ -fx-background-color: #11112A; }
+
+.btn-add {
+    -fx-background-color: transparent;
+    -fx-text-fill: #378ADD;
+    -fx-font-size: 13px;
+    -fx-border-color: #378ADD;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 4 10 4 10;
+    -fx-cursor: hand;
+}
+.btn-add:hover { -fx-background-color: rgba(55,138,221,0.08); }
+
+.btn-secondary {
+    -fx-background-color: transparent;
+    -fx-text-fill: #5A5A72;
+    -fx-border-color: rgba(0,0,0,0.15);
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 7 12 7 12;
+    -fx-cursor: hand;
+}
+.btn-secondary:hover { -fx-background-color: rgba(0,0,0,0.04); }
+
+.btn-del {
+    -fx-background-color: transparent;
+    -fx-text-fill: #C0392B;
+    -fx-font-size: 13px;
+    -fx-padding: 2 6 2 6;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+.btn-del:hover { -fx-text-fill: #E74C3C; }
+
+/* ComboBox */
+.combo .list-cell { -fx-padding: 6 10 6 10; }
+.combo-box-popup .list-cell:hover { -fx-background-color: rgba(55,138,221,0.10); }
+
+/* Tables */
+.process-table, .metrics-table {
+    -fx-background-color: transparent;
+    -fx-border-color: rgba(0,0,0,0.08);
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #F0F0F4;
+}
+
+.table-view .column-header .label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #9090AA;
+}
+
+.table-row-cell { -fx-background-color: #FFFFFF; -fx-border-color: transparent; }
+.table-row-cell:odd  { -fx-background-color: #FAFAFA; }
+.table-row-cell:hover{ -fx-background-color: rgba(55,138,221,0.06); }
+.table-row-cell:selected { -fx-background-color: rgba(55,138,221,0.12); }
+
+/*Tabs*/
+.result-tabs > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent;
+    -fx-padding: 8 16 8 16;
+}
+.result-tabs > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #378ADD;
+    -fx-border-width: 0 0 2 0;
+}
+.result-tabs > .tab-header-area { -fx-background-color: #EAEAEF; }
+.result-tabs > .tab-content-area { -fx-background-color: #FFFFFF; }
+
+.tab .tab-label { -fx-font-size: 13px; -fx-text-fill: #5A5A72; }
+.tab:selected .tab-label { -fx-text-fill: #1A1A2E; -fx-font-weight: bold; }
+
+/* Gantt container */
+.gantt-container { -fx-background-color: #FFFFFF; }
+.scroll-pane { -fx-background-color: transparent; }
+.scroll-pane > .viewport { -fx-background-color: transparent; }
+
+/*Spinner*/
+.spinner { -fx-background-radius: 6; }
+
+/* Separator */
+.separator .line { -fx-border-color: rgba(0,0,0,0.08); }

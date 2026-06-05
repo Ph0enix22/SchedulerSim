@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.schedulersim.ui.MainController"
+            styleClass="root-pane">
+
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="12">
+            <padding><Insets top="14" right="20" bottom="14" left="20"/></padding>
+            <Label text="SchedulerSim" styleClass="app-title"/>
+            <Label text="CPU Scheduling Simulator" styleClass="app-subtitle"/>
+        </HBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.32" styleClass="main-split">
+
+            <VBox styleClass="left-panel" spacing="16">
+                <padding><Insets top="18" right="16" bottom="18" left="16"/></padding>
+
+                <VBox spacing="6">
+                    <Label text="Algorithm" styleClass="section-label"/>
+                    <ComboBox fx:id="algoCombo" maxWidth="Infinity"
+                              onAction="#onAlgoChanged" styleClass="combo"/>
+                </VBox>
+
+                <VBox fx:id="quantumBox" spacing="6">
+                    <Label text="Time Quantum" styleClass="section-label"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Spinner fx:id="quantumSpinner" editable="true"
+                                 styleClass="spinner" prefWidth="80"/>
+                        <Label text="units" styleClass="hint-label"/>
+                    </HBox>
+                </VBox>
+
+                <Separator/>
+
+                <VBox spacing="8" VBox.vgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="Processes" styleClass="section-label" HBox.hgrow="ALWAYS"/>
+                        <Button text="+ Add" onAction="#onAddProcess" styleClass="btn-add"/>
+                    </HBox>
+
+                    <TableView fx:id="processTable" VBox.vgrow="ALWAYS"
+                               editable="true" styleClass="process-table">
+                        <columns>
+                            <TableColumn fx:id="pidCol"     text="PID"      prefWidth="52"/>
+                            <TableColumn fx:id="atCol"      text="Arrival"  prefWidth="62"/>
+                            <TableColumn fx:id="btCol"      text="Burst"    prefWidth="58"/>
+                            <TableColumn fx:id="prCol"      text="Priority" prefWidth="66"/>
+                            <TableColumn fx:id="delCol"     text=""         prefWidth="36"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="Add processes above" styleClass="hint-label"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Button text="▶  Run Simulation" onAction="#onRun"
+                            maxWidth="Infinity" styleClass="btn-run"/>
+                    <HBox spacing="8">
+                        <Button text="Load Sample" onAction="#onLoadSample"
+                                HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                                styleClass="btn-secondary"/>
+                        <Button text="Clear All" onAction="#onClear"
+                                HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                                styleClass="btn-secondary"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <VBox styleClass="right-panel" spacing="0" VBox.vgrow="ALWAYS">
+                <TabPane fx:id="resultTabs" VBox.vgrow="ALWAYS" styleClass="result-tabs">
+
+                    <!-- Gantt chart Tab -->
+                    <Tab text="Gantt Chart" closable="false">
+                        <ScrollPane fitToWidth="true" styleClass="scroll-pane"
+                                    hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED">
+                            <VBox fx:id="ganttContainer" styleClass="gantt-container" spacing="12">
+                                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                                <Label fx:id="ganttPlaceholder"
+                                       text="Run a simulation to see the Gantt chart"
+                                       styleClass="placeholder-label"/>
+                            </VBox>
+                        </ScrollPane>
+                    </Tab>
+
+                    <!-- Metrics tab -->
+                    <Tab text="Metrics" closable="false">
+                        <VBox spacing="16">
+                            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+                            <HBox fx:id="summaryCards" spacing="12"/>
+
+                            <Separator/>
+
+                            <Label text="Per-Process Breakdown" styleClass="section-label"/>
+                            <TableView fx:id="metricsTable" VBox.vgrow="ALWAYS" styleClass="metrics-table">
+                                <columns>
+                                    <TableColumn fx:id="mPidCol"  text="PID"        prefWidth="60"/>
+                                    <TableColumn fx:id="mAtCol"   text="Arrival"    prefWidth="68"/>
+                                    <TableColumn fx:id="mBtCol"   text="Burst"      prefWidth="60"/>
+                                    <TableColumn fx:id="mCtCol"   text="Finish"     prefWidth="64"/>
+                                    <TableColumn fx:id="mTatCol"  text="Turnaround" prefWidth="90"/>
+                                    <TableColumn fx:id="mWtCol"   text="Waiting"    prefWidth="76"/>
+                                    <TableColumn fx:id="mRtCol"   text="Response"   prefWidth="80"/>
+                                </columns>
+                                <placeholder>
+                                    <Label text="No results yet" styleClass="hint-label"/>
+                                </placeholder>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+
+                    <!-- Compare tab -->
+                    <Tab text="Compare All" closable="false">
+                        <VBox spacing="16">
+                            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                            <Label text="Run all algorithms on the same process set and compare." styleClass="hint-label"/>
+                            <Button text="Compare All Algorithms" onAction="#onCompare"
+                                    styleClass="btn-run" maxWidth="260"/>
+                            <TableView fx:id="compareTable" VBox.vgrow="ALWAYS" styleClass="metrics-table">
+                                <columns>
+                                    <TableColumn fx:id="cAlgoCol"  text="Algorithm"    prefWidth="130"/>
+                                    <TableColumn fx:id="cAwtCol"   text="Avg Wait"     prefWidth="90"/>
+                                    <TableColumn fx:id="cTatCol"   text="Avg TAT"      prefWidth="90"/>
+                                    <TableColumn fx:id="cRtCol"    text="Avg Response" prefWidth="110"/>
+                                    <TableColumn fx:id="cCpuCol"   text="CPU Util %"   prefWidth="95"/>
+                                    <TableColumn fx:id="cThruCol"  text="Throughput"   prefWidth="95"/>
+                                </columns>
+                                <placeholder>
+                                    <Label text="Press 'Compare All Algorithms' above" styleClass="hint-label"/>
+                                </placeholder>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+
+                    <!-- Algorithm Info tab -->
+                    <Tab text="Algorithm Info" closable="false">
+                        <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+                            <VBox fx:id="infoContainer" spacing="0">
+                                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                            </VBox>
+                        </ScrollPane>
+                    </Tab>
+                </TabPane>
+            </VBox>
+
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="status-bar" alignment="CENTER_LEFT" spacing="8">
+            <padding><Insets top="6" right="16" bottom="6" left="16"/></padding>
+            <Label fx:id="statusLabel" text="Ready" styleClass="status-text"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
